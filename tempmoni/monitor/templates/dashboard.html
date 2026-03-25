@@ -1,0 +1,260 @@
+<!doctype html>
+<html>
+  <head>
+    <title>PharmaGuard Dashboard</title>
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <meta http-equiv="refresh" content="5" />
+
+    <style>
+      body {
+        background: #f4f8fb;
+        font-family: Segoe UI;
+      }
+
+      .header {
+        background: #e9f3ff;
+        padding: 15px;
+        border-bottom: 1px solid #d6e7ff;
+      }
+
+      .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .safe {
+        color: green;
+        font-weight: bold;
+      }
+
+      .alert-status {
+        color: red;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header d-flex justify-content-between">
+      <h3>
+        <i class="fa-solid fa-hospital"></i> PharmaGuard – Medical Storage
+        Monitor
+      </h3>
+
+      <div>
+        <span id="time"></span>
+        <span class="badge bg-success">System Online</span>
+      </div>
+    </div>
+
+    <div class="container mt-4">
+      <div class="row">
+        <!-- Temperature Card -->
+
+        <div class="col-md-6">
+          <div class="card p-4">
+            <h5><i class="fa-solid fa-temperature-high"></i> Temperature</h5>
+
+            <h2>{{data.temperature}} °C</h2>
+
+            <p>Safe Range: {{data.temp_min}} – {{data.temp_max}} °C</p>
+          </div>
+        </div>
+
+        <!-- Humidity Card -->
+
+        <div class="col-md-6">
+          <div class="card p-4">
+            <h5><i class="fa-solid fa-droplet"></i> Humidity</h5>
+
+            <h2>{{data.humidity}} %</h2>
+
+            <p>Safe Range: {{data.humi_min}} – {{data.humi_max}} %</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Storage Safety -->
+
+      <div class="row mt-4">
+        <div class="col-md-12">
+          <div class="card p-4">
+            <h5>Medicine Storage Safety</h5>
+
+            {% if alert %}
+
+            <p class="alert-status">⚠ {{message}}</p>
+
+            {% else %}
+
+            <p class="safe">✔ Storage conditions are safe</p>
+
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Gauge Charts -->
+
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <div class="card p-4">
+            <h5>Temperature Monitor</h5>
+
+            <canvas id="tempChart"></canvas>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card p-4">
+            <h5>Humidity Monitor</h5>
+
+            <canvas id="humiChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+
+      <div class="row mt-4">
+  <div class="col-md-12">
+    <div class="card p-4">
+      <h5>Alerts & Recommendations</h5>
+
+      <ul>
+        <li>Check refrigeration unit if temperature exceeds limits</li>
+
+        <li>Ensure storage door is properly sealed</li>
+
+        <li>Verify humidity control system</li>
+
+        <li>Inspect temperature-sensitive medicines immediately</li>
+
+        <li>Do not open refrigerator frequently</li>
+
+        <li>Keep medicines away from direct sunlight</li>
+
+        <li>Ensure power supply is stable</li>
+
+        <li>Use backup power during power failure</li>
+
+        <li>Calibrate temperature and humidity sensors regularly</li>
+
+        <li>Maintain storage room cleanliness and dryness</li>
+
+        <li>Record temperature and humidity readings daily</li>
+
+        <li>Check expiry dates of medicines regularly</li>
+
+        <li>Store vaccines and insulin in middle shelf (not door)</li>
+
+        <li>Do not overload refrigerator</li>
+
+        <li>Ensure proper air circulation inside storage unit</li>
+
+        <li>Report abnormal readings immediately</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+      <!-- Guidelines -->
+
+     <!-- Guidelines -->
+
+<div class="row mt-4 mb-5">
+  <div class="col-md-12">
+    <div class="card p-4">
+      <h5>Medicine Storage Guidelines</h5>
+
+      <ul>
+        <li>Vaccines: Store between 2 – 8 °C (Do not freeze)</li>
+
+        <li>Insulin: Store between 2 – 8 °C, keep away from direct light</li>
+
+        <li>Eye Drops: Store between 2 – 8 °C after opening</li>
+
+        <li>Antibiotic Syrups: Store between 2 – 8 °C after reconstitution</li>
+
+        <li>Tablets and Capsules: Store at room temperature 15 – 25 °C</li>
+
+        <li>Ointments and Creams: Store below 25 °C</li>
+
+        <li>Suppositories: Store in refrigerator 2 – 8 °C</li>
+
+        <li>Biological Products: Store between 2 – 8 °C</li>
+
+        <li>Cold Chain Medicines: Maintain 2 – 8 °C at all times</li>
+
+        <li>Relative Humidity for medicine storage: 40 – 60 %</li>
+
+        <li>Keep medicines away from direct sunlight</li>
+
+        <li>Store medicines in a dry and clean place</li>
+
+        <li>Do not store medicines near heat sources</li>
+      </ul>
+    </div>
+  </div>
+</div>
+    </div>
+
+    <script>
+
+      function updateTime(){
+
+      var now=new Date();
+
+      document.getElementById("time").innerHTML=now.toLocaleString();
+
+      }
+
+      setInterval(updateTime,1000);
+
+      updateTime();
+
+
+      const tempChart=new Chart(document.getElementById("tempChart"),{
+
+      type:'doughnut',
+
+      data:{
+      labels:['Temperature','Remaining'],
+      datasets:[{
+      data:[{{data.temperature}},50-{{data.temperature}}],
+      backgroundColor:['#4aa3ff','#e8f1ff']
+      }]
+      }
+
+      });
+
+
+      const humiChart=new Chart(document.getElementById("humiChart"),{
+
+      type:'doughnut',
+
+      data:{
+      labels:['Humidity','Remaining'],
+      datasets:[{
+      data:[{{data.humidity}},100-{{data.humidity}}],
+      backgroundColor:['#00b894','#e8f1ff']
+      }]
+      }
+
+      });
+    </script>
+  </body>
+</html>
